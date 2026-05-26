@@ -1,0 +1,69 @@
+## Resposta Parte 1: Como identificar uma Interface Funcional
+
+# Interface Funcional - Como identificar
+
+## O que é uma Interface Funcional?
+
+Interface Funcional é uma interface que possui APENAS UM MÉTODO ABSTRATO (único método não implementado).
+
+## Como identificar?
+
+### 1. Contar os métodos abstratos
+Se a interface tiver **exatamente 1 método abstrato**, ela é funcional.
+
+### 2. Usar a anotação @FunctionalInterface
+O Java fornece essa anotação para marcar explicitamente uma interface como funcional. Se você tentar adicionar um segundo método abstrato, o compilador dá erro.
+
+## Exemplos
+
+### ✅ Interface Funcional (correta)
+java
+@FunctionalInterface
+public interface Calculo {
+    int executar(int a, int b);  // único método abstrato
+}
+
+### ❌ Não é Funcional (tem 2 métodos)
+java
+public interface Errada {
+    void metodo1();
+    void metodo2();  // segundo método - NÃO é funcional
+}
+
+### É Funcional mesmo sem @FunctionalInterface
+java
+public interface Runnable {  // interface do Java
+    void run();  // único método - é funcional!
+}
+
+## Regras importantes
+
+- Pode ter métodos **default** (implementados) - não contam
+- Pode ter métodos **static** - não contam
+- Pode ter métodos herdados de Object (equals, toString) - não contam
+
+## Exemplo prático de identificação
+
+java
+// Interface A - É funcional (1 método abstrato)
+public interface A {
+    void fazer();
+}
+
+// Interface B - NÃO é funcional (2 métodos abstratos)
+public interface B {
+    void fazer1();
+    void fazer2();
+}
+
+// Interface C - É funcional (1 abstrato + 1 default)
+public interface C {
+    void fazer();           // abstrato
+    default void log() {}   // default - não conta
+}
+
+## Pergunte: "Quantos métodos abstratos (sem corpo) esta interface tem?"**
+
+- 1 método → ✅ Interface Funcional
+- Mais de 1 método → ❌ Não é Funcional
+- 0 método (vazia) → ❌ Não é Funcional (não faz sentido)
